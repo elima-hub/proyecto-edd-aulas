@@ -1,0 +1,13 @@
+public class Horario {
+    private String actividad;
+
+    public Horario(String actividad) {
+        this.actividad = actividad;
+    }
+
+    public String getActividad() { return actividad; }
+
+    public String toString() {
+        return actividad;
+    }
+}
