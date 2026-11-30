@@ -1,32 +1,31 @@
 import java.util.Comparator;
 
-public class ListaDeListas<K1, V1, K2 extends Comparable<K2>, V2> {
-    private MapaDispersion<K1, ElementoLista<V1, K2, V2>> mapa;
-    private Comparator<K2> cmp;
+public class ListaDeListas<K extends Comparable<K>, V, KL extends Comparable<KL>, VL> {
+    private MapaHash<ValorHash<V, KL, VL>, K> tabla;
+    private Comparator<KL> cmpArbol;
 
     public ListaDeListas() {
-        this(11);
+        Comparator<K> cmpTabla = Comparator.naturalOrder();
+        tabla = new MapaHash<>(Object::hashCode, cmpTabla);
+        cmpArbol = Comparator.naturalOrder();
     }
 
-    public ListaDeListas(int B) {
-        mapa = new MapaDispersion<>(B);
-        cmp = Comparator.naturalOrder();
-    }
-
-    public boolean add(K1 clave, V1 valor) {
-        if (mapa.contieneclave(clave)) return false;
-        return mapa.almacenar(clave, new ElementoLista<>(valor, cmp));
-    }
-
-    public boolean addToList(K1 claveElemento, K2 claveNueva, V2 valorNuevo) {
-        ElementoLista<V1, K2, V2> elemento = mapa.get(claveElemento);
-        if (elemento == null) return false;
-        if (elemento.getLista().buscar(claveNueva) != null) return false;
-        elemento.getLista().insertar(claveNueva, valorNuevo);
+    public boolean add(K clave, V valor) {
+        if (tabla.buscar(clave) != null) return false;
+        tabla.add(clave, new ValorHash<>(valor, new BSTree<>(cmpArbol)));
         return true;
     }
 
-    public ElementoLista<V1, K2, V2> buscarLista(K1 clave) {
-        return mapa.get(clave);
+    public boolean addToList(K clave, KL claveArbol, VL contenidoArbol) {
+        ValorHash<V, KL, VL> valorTabla = tabla.buscar(clave);
+        if (valorTabla == null) return false;
+        BSTree<VL, KL> arbol = valorTabla.getArbol();
+        if (arbol.buscar(claveArbol) != null) return false;
+        arbol.insertar(claveArbol, contenidoArbol);
+        return true;
+    }
+
+    public ValorHash<V, KL, VL> buscarLista(K clave) {
+        return tabla.buscar(clave);
     }
 }
