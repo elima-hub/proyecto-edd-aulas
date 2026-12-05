@@ -6,6 +6,7 @@ public class Horario {
     }
 
     public String getActividad() { return actividad; }
+    public void setActividad(String actividad) { this.actividad = actividad; }
 
     public String toString() {
         return actividad;
