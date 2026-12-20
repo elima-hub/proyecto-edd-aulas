@@ -113,7 +113,7 @@ public class BSTree <E, K>{
 
     public K minimo() {
         if (estaVacio()) return null;
-        if (root.getLeft() == null) return root.getKey();
+        if (vacio(root.getLeft())) return root.getKey();
         return root.getLeft().minimo();
     }
 
