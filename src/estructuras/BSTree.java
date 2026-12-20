@@ -1,5 +1,7 @@
-import java.util.Comparator;
+package estructuras;
 
+import java.util.Comparator;
+//Primer Avance
 public class BSTree <E, K>{
     private BSTNode<E, K> root;
     private Comparator<K> cmp;
@@ -51,14 +53,6 @@ public class BSTree <E, K>{
         if (root.getLeft() != null) root.getLeft().inorden();
         System.out.println(root.getKey() + " -> " + root.getContent());
         if (root.getRight() != null) root.getRight().inorden();
-    }
-
-    public String toString() {
-        if (estaVacio()) return "";
-        String s = root.getKey() + " -> " + root.getContent() + "\n";
-        if (root.getLeft() != null) s = root.getLeft() + s;
-        if (root.getRight() != null) s += root.getRight();
-        return s;
     }
 
     public void recorrer() {
@@ -119,7 +113,7 @@ public class BSTree <E, K>{
 
     public K minimo() {
         if (estaVacio()) return null;
-        if (vacio(root.getLeft())) return root.getKey();
+        if (root.getLeft() == null) return root.getKey();
         return root.getLeft().minimo();
     }
 
@@ -147,5 +141,35 @@ public class BSTree <E, K>{
             cuenta += root.getRight().contarEnRango(min, max);
         }
         return cuenta;
+    }
+
+
+    public BSTNode<E, K> mayorMenorQue(K clave) {
+        if (estaVacio()) return null;
+        if (cmp.compare(root.getKey(), clave) >= 0)
+            return root.getLeft() == null ? null : root.getLeft().mayorMenorQue(clave);
+        BSTNode<E, K> mejor = root.getRight() == null ? null : root.getRight().mayorMenorQue(clave);
+        return mejor != null ? mejor : root;
+    }
+
+    public String listarinorden() {
+        if (estaVacio()) return "";
+        String texto = "";
+        if (root.getLeft() != null) texto += root.getLeft().listarinorden();
+        texto += root.getContent() + "\n";
+        if (root.getRight() != null) texto += root.getRight().listarinorden();
+        return texto;
+    }
+
+    public String listarEnRango(K min, K max) {
+        if (estaVacio()) return "";
+        String texto = "";
+        if (cmp.compare(root.getKey(), min) > 0 && root.getLeft() != null)
+            texto += root.getLeft().listarEnRango(min, max);
+        if (cmp.compare(root.getKey(), min) >= 0 && cmp.compare(root.getKey(), max) <= 0)
+            texto += root.getContent() + "\n";
+        if (cmp.compare(root.getKey(), max) < 0 && root.getRight() != null)
+            texto += root.getRight().listarEnRango(min, max);
+        return texto;
     }
 }

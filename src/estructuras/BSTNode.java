@@ -1,10 +1,10 @@
-import java.util.Comparator;
-
+package estructuras;
+// Primer Avance
 public class BSTNode <E,K>{
     private E content;
     private K key;
-    private BSTree <E,K> left;
-    private BSTree <E,K> right;
+    private BSTree<E,K> left;
+    private BSTree<E,K> right;
 
     public BSTNode(K key, E content){
         this.content = content;

@@ -1,4 +1,6 @@
-class ClaveValor<E,K>{
+package estructuras;
+//Semana 13 
+public class ClaveValor<E,K>{
     private E valor;
     private K clave;
     int estatus;
